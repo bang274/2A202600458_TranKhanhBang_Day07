@@ -4,6 +4,7 @@ import hashlib
 import math
 
 LOCAL_EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+L12_EMBEDDING_MODEL = "all-MiniLM-L12-v2"
 OPENAI_EMBEDDING_MODEL = "text-embedding-3-small"
 EMBEDDING_PROVIDER_ENV = "EMBEDDING_PROVIDER"
 
@@ -29,7 +30,7 @@ class MockEmbedder:
 class LocalEmbedder:
     """Sentence Transformers-backed local embedder."""
 
-    def __init__(self, model_name: str = LOCAL_EMBEDDING_MODEL) -> None:
+    def __init__(self, model_name: str = L12_EMBEDDING_MODEL) -> None:
         from sentence_transformers import SentenceTransformer
 
         self.model_name = model_name
@@ -44,14 +45,29 @@ class LocalEmbedder:
 
 
 class OpenAIEmbedder:
-    """OpenAI embeddings API-backed embedder."""
+    """OpenAI embeddings API-backed embedder. Compatible with GitHub Models."""
 
     def __init__(self, model_name: str = OPENAI_EMBEDDING_MODEL) -> None:
+        import os
         from openai import OpenAI
 
         self.model_name = model_name
         self._backend_name = model_name
-        self.client = OpenAI()
+        
+        # Check for GitHub Models setup
+        github_token = os.getenv("GITHUB_TOKEN")
+        openai_key = os.getenv("OPENAI_API_KEY")
+        
+        if github_token and not openai_key:
+            # Configure for GitHub Models
+            self.client = OpenAI(
+                base_url="https://models.inference.ai.azure.com",
+                api_key=github_token
+            )
+            self._backend_name = f"GitHub Models ({model_name})"
+        else:
+            # Default OpenAI behavior
+            self.client = OpenAI()
 
     def __call__(self, text: str) -> list[float]:
         response = self.client.embeddings.create(model=self.model_name, input=text)

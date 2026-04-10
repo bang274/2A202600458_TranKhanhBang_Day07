@@ -10,8 +10,12 @@
 No math required — explain conceptually:
 
 - What does it mean for two text chunks to have high cosine similarity?
+    Meaning that does 2 text chunks have similar meanings, but still, it is depend on how good the vector embedding is 
 - Give a concrete example of two sentences that would have HIGH similarity and two that would have LOW similarity.
+    High similarity: "I love cats and dogs" - "I love animals"
+    Low similarity: "I love you", "I am having breakfast."
 - Why is cosine similarity preferred over Euclidean distance for text embeddings?
+    Cosine similarity would return a percentage, easier to handle than Euclidean distance, which returns a number, not scalable to orthers sentence.
 
 > **Ghi kết quả vào:** Report — Section 1 (Warm-up)
 
@@ -22,6 +26,13 @@ No math required — explain conceptually:
 - A document is 10,000 characters. You chunk it with `chunk_size=500`, `overlap=50`. How many chunks do you expect?
 - Formula: `num_chunks = ceil((doc_length - overlap) / (chunk_size - overlap))`
 - If overlap is increased to 100, how does this change the chunk count? Why would you want more overlap?
+num_chunks = (10000-50)/(500-50) = 22,111
+
+overlap = 100
+num_chunks = (10000-100)/(500-100) = 22,5
+
+Handling Long or Complex Sentences
+High Semantic Density
 
 > **Ghi kết quả vào:** Report — Section 1 (Warm-up)
 
@@ -119,11 +130,12 @@ Mỗi nhóm viết **đúng 5 benchmark queries** kèm **gold answers**.
 
 | # | Query | Gold Answer (câu trả lời đúng) | Chunk nào chứa thông tin? |
 |---|-------|-------------------------------|--------------------------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
+| 1 | What makes jammed enemies different? | Jammed Keybullet Kin drop 2 keys instead of 1, jammed Chance Kins have a chance to drop twice the loot, and jammed red-Caped Bullet Kin deal contact damage. Additionally, Jammed Keybullet Kin variations run faster and will take less time to teleport away from the player if they are not destroyed quickly. | Doc 0 |
+| 2 | Which large language models and vector databases were shortlisted for this project? (Filtered by: category=technical) | The tinyllama-1.1b-chat-v1.0 Q6_K, Phi 3 Q4_K_M, bartowski/dolphin-2.8-experiment26-7b-GGUF Q3_K_L, mgonzs13/Mistroll-7B-v2.2-GGU, and QuantFactory/Meta-Llama-3-8B-Instruct Q3_K_M large language models and the Chroma, Qdrant, and Vespa vector databases were shortlisted for this project. | Doc 2 (Filtered) |
+| 3 | What kind of model is the bling-phi-3 model | The bling-phi-3 model is the newest and most accurate BLING/DRAGON model. BLING models are small CPU-based RAG-optimized, instruct-following 1B-3B parameter models. | Doc 3 |
+| 4 | What are the ways of grouping UI elements together? | UI elements can be grouped together using the following methods: Create an array of UI elements, Create a dictionary of UI elements, Embed a dynamic number of UI elements in another output, Create a hstack (or vstack) of UI elements with on_change handlers, Create a table column of buttons with on_change handlers, Create a form with multiple UI elements. | Doc 4 |
+| 5 | What are the four steps to become more impact-focused? | The four steps to become more impact-focused are: "Step 1: Understand what impact looks like for your role...", "Step 2: Ensure your work solves a real business problem", "Step 3: Ensure there is buy-in for your work", and "Step 4: Focus your time on the highest-impact thing". | Doc 5 |
+
 
 **Yêu cầu:**
 - Queries phải đa dạng (không hỏi 5 câu giống nhau)
